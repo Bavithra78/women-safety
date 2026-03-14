@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Women Safety - Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div>
+        <h1>Women Safety Dashboard</h1>
+        <p>Welcome, {{ user.name }}</p>
+      </div>
+      <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+    </header>
+
+    <main class="dashboard">
+      <!-- SOS Button Card -->
+      <section class="card sos-card">
+        <h2>SOS Emergency</h2>
+        <p class="card-subtitle">Press once to send instant alert.</p>
+        <button id="sosButton">SOS</button>
+        <p id="sosHint">You can also shake the phone or say "help".</p>
+      </section>
+
+      <!-- Status Card -->
+      <section class="card status-card">
+        <h2>Status</h2>
+        <p id="statusMessage">System ready. Waiting for SOS or triggers.</p>
+        <p id="unsafeAreaMessage" class="warning-message"></p>
+      </section>
+
+      <!-- Location Card -->
+      <section class="card location-card">
+        <h2>Live Location</h2>
+        <div class="location-values">
+          <div>
+            <span>Latitude:</span>
+            <span id="latValue">-</span>
+          </div>
+          <div>
+            <span>Longitude:</span>
+            <span id="lngValue">-</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map Card -->
+      <section class="card map-card">
+        <h2>Map View</h2>
+        <div class="map-wrapper">
+          <iframe
+            id="mapFrame"
+            src="https://www.google.com/maps?q=0,0&z=2&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- Camera Card -->
+      <section class="card camera-card">
+        <h2>Camera Preview</h2>
+        <video id="cameraPreview" autoplay playsinline></video>
+        <p class="hint">
+          Camera will turn on automatically when SOS is activated (you may need to
+          allow camera permissions).
+        </p>
+      </section>
+
+      <!-- Contacts Card -->
+      <section class="card contacts-card">
+        <h2>Emergency Contacts</h2>
+        <p class="card-subtitle">
+          These numbers will be used for WhatsApp alerts and emergency calls.
+        </p>
+        <form id="contactForm" class="contact-form">
+          <div class="form-group-inline">
+            <label for="parent_phone_input">Parent Phone</label>
+            <input
+              type="tel"
+              id="parent_phone_input"
+              name="parent_phone"
+              placeholder="e.g. 911234567890"
+              value="{{ user.parent_phone }}"
+              required
+            />
+          </div>
+          <div class="form-group-inline">
+            <label for="relative_phone_input">Relative Phone</label>
+            <input
+              type="tel"
+              id="relative_phone_input"
+              name="relative_phone"
+              placeholder="e.g. 911234567891"
+              value="{{ user.relative_phone }}"
+              required
+            />
+          </div>
+          <button type="submit" class="secondary-btn">Save Contacts</button>
+          <p id="contactStatus" class="hint"></p>
+        </form>
+
+        <div class="contact-display">
+          <p class="hint">
+            Parent Number:
+            <span id="parentDisplay">{{ user.parent_phone }}</span>
+          </p>
+          <p class="hint">
+            Relative Number:
+            <span id="relativeDisplay">{{ user.relative_phone }}</span>
+          </p>
+          <button type="button" id="callEmergencyBtn" class="primary-btn">
+            Call Emergency Contact
+          </button>
+        </div>
+      </section>
+
+      <!-- Emergency Evidence Recording Card -->
+      <section class="card evidence-card">
+        <h2>Emergency Evidence Recording</h2>
+        <p class="card-subtitle">
+          Audio from your microphone will be recorded automatically when SOS is triggered.
+        </p>
+        <div class="evidence-status-row">
+          <span class="mic-icon">🎤</span>
+          <div class="evidence-text">
+            <p id="recordingStatus" class="hint">Waiting to start recording.</p>
+            <p id="recordingTimer" class="hint">00:00 / 00:30</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="downloadEvidenceBtn"
+          class="secondary-btn evidence-download-btn"
+          disabled
+        >
+          Download Audio Evidence
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Alarm sound (external sound, no extra setup needed) -->
+  <audio
+    id="alarmSound"
+    src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"
+    loop
+  ></audio>
+
+  <script>
+    window.EMERGENCY_CONTACT = {
+      parentPhone: "{{ user.parent_phone }}",
+      relativePhone: "{{ user.relative_phone }}",
+    };
+  </script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Women Safety - Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-card">
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">Register to access the safety dashboard</p>
+
+      {% if error %}
+      <div class="auth-error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="parent_phone">Parent Phone Number</label>
+          <input type="tel" id="parent_phone" name="parent_phone" placeholder="e.g. 911234567890" required />
+        </div>
+
+        <div class="form-group">
+          <label for="relative_phone">Relative Phone Number</label>
+          <input type="tel" id="relative_phone" name="relative_phone" placeholder="e.g. 911234567891" required />
+        </div>
+
+        <button type="submit" class="primary-btn">Register</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login here</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+

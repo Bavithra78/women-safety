@@ -1,0 +1,241 @@
+:root {
+    --bg-color: #0b0b10;
+    --card-bg: #181820;
+    --accent-red: #ff3b3b;
+    --accent-red-dark: #c51f1f;
+    --accent-soft: #ff6b6b;
+    --text-main: #ffffff;
+    --text-muted: #aaaaaa;
+    --warning: #ffcc00;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.5);
+    --radius-lg: 18px;
+    --radius-sm: 10px;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    color: var(--text-main);
+    background: radial-gradient(circle at top, #231c31 0, #050509 60%);
+  }
+  
+  /* App layout */
+  
+  .app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 16px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .app-header {
+    text-align: center;
+    padding: 8px 8px 4px;
+  }
+  
+  .app-header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    letter-spacing: 0.03em;
+  }
+  
+  .app-header p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  
+  .dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  
+  /* Cards */
+  
+  .card {
+    background: linear-gradient(135deg, #15151f, #101018);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px 16px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+  }
+  
+  .card-subtitle {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  
+  /* SOS Button */
+  
+  .sos-card {
+    text-align: center;
+  }
+  
+  #sosButton {
+    margin: 12px auto 8px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: radial-gradient(circle at 30% 20%, #ffb3b3 0, #ff3b3b 40%, #9b0000 100%);
+    box-shadow:
+      0 0 0 0 rgba(255, 59, 59, 0.7),
+      0 16px 28px rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    animation: sos-pulse 1.6s infinite;
+  }
+  
+  #sosButton:active {
+    transform: scale(0.95);
+    box-shadow:
+      0 0 0 0 rgba(255, 59, 59, 0.8),
+      0 10px 20px rgba(0, 0, 0, 0.6);
+  }
+  
+  #sosHint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  
+  @keyframes sos-pulse {
+    0% {
+      box-shadow:
+        0 0 0 0 rgba(255, 59, 59, 0.7),
+        0 16px 28px rgba(0, 0, 0, 0.7);
+    }
+    70% {
+      box-shadow:
+        0 0 0 22px rgba(255, 59, 59, 0),
+        0 16px 28px rgba(0, 0, 0, 0.7);
+    }
+    100% {
+      box-shadow:
+        0 0 0 0 rgba(255, 59, 59, 0),
+        0 16px 28px rgba(0, 0, 0, 0.7);
+    }
+  }
+  
+  /* Status */
+  
+  .status-card {
+    font-size: 0.9rem;
+  }
+  
+  #statusMessage {
+    margin: 4px 0 0;
+  }
+  
+  .warning-message {
+    margin: 8px 0 0;
+    font-size: 0.88rem;
+    color: var(--warning);
+    font-weight: 600;
+  }
+  
+  /* Location */
+  
+  .location-values {
+    margin-top: 6px;
+    font-size: 0.9rem;
+  }
+  
+  .location-values > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  }
+  
+  .location-values > div:last-child {
+    border-bottom: none;
+  }
+  
+  .location-values span:first-child {
+    color: var(--text-muted);
+  }
+  
+  /* Map */
+  
+  .map-wrapper {
+    margin-top: 8px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    height: 220px;
+  }
+  
+  .map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  
+  /* Camera */
+  
+  .camera-card video {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background: #000;
+    min-height: 160px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .hint {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  
+  /* Responsive tweaks */
+  
+  @media (min-width: 600px) {
+    .dashboard {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+    .sos-card {
+      grid-column: 1 / -1;
+    }
+  
+    .map-card {
+      grid-column: 1 / -1;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
